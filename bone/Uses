@@ -1,0 +1,19 @@
+1. Medical education
+
+Can be used as an educational tool for understanding image classification.
+
+2. Preliminary screening
+
+The system can potentially flag images that require additional review.
+
+3. Hospital assistance
+
+A validated system could assist radiology workflows by prioritizing suspicious images.
+
+4. Emergency departments
+
+A future version could help prioritize X-rays where a fracture is suspected.
+
+5. Research
+
+The project provides a foundation for experimenting with medical image classification.

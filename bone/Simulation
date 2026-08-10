@@ -1,0 +1,17 @@
+Run:
+
+python predict.py test_xray.jpg
+
+Example terminal output:
+
+Prediction Result
+------------------
+Result: FRACTURE
+Model score: 91.34%
+
+For a normal image:
+
+Prediction Result
+------------------
+Result: NORMAL
+Model score: 94.27%

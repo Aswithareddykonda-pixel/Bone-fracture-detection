@@ -1,0 +1,23 @@
+6
+
+The system works like this:
+
+X-Ray Image
+     ↓
+Image Preprocessing
+     ↓
+Resize to 224 × 224
+     ↓
+Normalization
+     ↓
+Data Augmentation
+     ↓
+CNN Model
+     ↓
+Feature Extraction
+     ↓
+Binary Classification
+     ↓
+ ┌───────────────┐
+ │               │
+Normal        Fracture

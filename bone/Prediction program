@@ -1,0 +1,59 @@
+import sys
+import numpy as np
+import tensorflow as tf
+from tensorflow.keras.preprocessing import image
+
+
+MODEL_PATH = "models/fracture_model.keras"
+
+IMG_SIZE = 224
+
+model = tf.keras.models.load_model(MODEL_PATH)
+
+
+def predict_fracture(image_path):
+
+    img = image.load_img(
+        image_path,
+        target_size=(IMG_SIZE, IMG_SIZE)
+    )
+
+    img_array = image.img_to_array(img)
+
+    img_array = img_array / 255.0
+
+    img_array = np.expand_dims(
+        img_array,
+        axis=0
+    )
+
+    prediction = model.predict(img_array)[0][0]
+
+    print("\nPrediction Result")
+    print("------------------")
+
+    if prediction >= 0.5:
+
+        confidence = prediction * 100
+
+        print("Result: FRACTURE")
+        print(f"Model score: {confidence:.2f}%")
+
+    else:
+
+        confidence = (1 - prediction) * 100
+
+        print("Result: NORMAL")
+        print(f"Model score: {confidence:.2f}%")
+
+
+if __name__ == "__main__":
+
+    if len(sys.argv) < 2:
+
+        print("Usage:")
+        print("python predict.py path_to_xray.jpg")
+
+    else:
+
+        predict_fracture(sys.argv[1])

@@ -1,0 +1,6 @@
+Objective
+
+Develop a deep-learning model that analyzes bone X-ray images and classifies them into:
+
+🦴 Fracture
+🦴 Normal / No Fracture
